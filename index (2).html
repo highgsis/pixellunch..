@@ -1,0 +1,1189 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Lunch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&family=Reem+Kufi:wght@400..700&display=swap">
+<style>
+:root{
+--bg:#fffbea;--surface:#f1ead0;--ink:#1a1a1a;
+--muted:#6b6650;--line:#d9d1ae;
+--accent:#0a74e6;--accent-ink:#fff;
+--today:#ff3b30;--today-ink:#fff;
+color-scheme:light;
+}
+:root[data-theme="dark"]{
+--bg:#0a0a12;--surface:#1b1b2b;--ink:#f2f2f2;
+--muted:#9a9ab0;--line:#34344d;
+--accent:#4da3ff;--accent-ink:#00152e;
+color-scheme:dark;
+}
+:root[data-theme="green"]{
+--bg:#0d2616;--surface:#15391f;--ink:#e4f7d8;
+--muted:#92c49a;--line:#2a5a38;
+--accent:#7ee05a;--accent-ink:#0a2108;
+--today:#7ee05a;--today-ink:#0a2108;
+color-scheme:dark;
+}
+*{box-sizing:border-box;border-radius:0}
+[hidden]{display:none!important}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font-family:"Pixelify Sans","Reem Kufi",sans-serif;
+line-height:1.5;
+}
+html[lang="ar"] body{
+font-family:"Reem Kufi","Pixelify Sans",sans-serif;
+}
+main{max-width:900px;margin:auto;padding:16px 12px 28px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible{outline:3px dashed var(--accent)}
+.top,.grp,.bar,.row{
+display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+}
+.top{justify-content:space-between;margin-bottom:20px}
+.pill{
+display:inline-flex;border:3px solid var(--ink);
+background:var(--surface);box-shadow:3px 3px var(--ink);
+}
+.pill button{
+border:0;background:none;padding:6px 12px;font-weight:600;
+}
+.pill button+button{border-inline-start:3px solid var(--ink)}
+.pill button[aria-pressed="true"]{
+background:var(--accent);color:var(--accent-ink);
+}
+.btn{
+border:3px solid var(--ink);background:var(--accent);
+color:var(--accent-ink);font-weight:700;
+padding:9px 16px;box-shadow:4px 4px var(--ink);
+}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px var(--ink)}
+.box,details{
+border:3px solid var(--ink);background:var(--surface);
+box-shadow:5px 5px var(--ink);padding:14px;margin:18px 0;
+}
+summary{cursor:pointer;font-weight:700;font-size:1.1rem}
+.cat{border-top:3px dashed var(--line);margin-top:10px;padding:10px 0}
+.cat-head{display:flex;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{
+border:2px solid var(--ink);background:var(--bg);
+padding:4px 10px;box-shadow:2px 2px var(--ink);
+}
+.chip[aria-pressed="true"]{
+background:var(--accent);color:var(--accent-ink);
+}
+.cw{display:inline-flex}
+.link,.x{
+background:none;border:0;color:var(--accent);
+padding:5px;font-weight:600;
+}
+.link{text-decoration:underline}
+input{
+min-width:0;padding:9px;border:3px solid var(--ink);
+background:var(--bg);color:var(--ink);
+}
+.row input{flex:1}
+.title{display:flex;align-items:baseline;gap:12px}
+.title h1{margin:4px 0 12px;font-size:2rem}
+html[lang="en"] .title h1{
+font-family:"Press Start 2P",monospace;font-size:1.1rem;
+}
+.cal{
+border:3px solid var(--ink);box-shadow:5px 5px var(--ink);
+background:var(--bg);
+}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.wk{background:var(--surface);border-bottom:3px solid var(--ink)}
+.wk div{text-align:center;padding:8px 0;font-weight:700}
+.cell{
+border:0;border-top:2px solid var(--line);
+border-inline-start:2px solid var(--line);
+min-height:88px;background:none;padding:6px 2px;
+display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.cell:nth-child(7n+1){border-inline-start:0}
+.cell:nth-child(-n+7){border-top:0}
+.cell:hover{background:var(--surface)}
+.cell.empty{cursor:default}
+.num{
+font-family:"Press Start 2P",monospace;font-size:.8rem;
+padding:9px 5px;
+}
+.cell.today .num{
+background:var(--today);color:var(--today-ink);
+box-shadow:3px 3px var(--ink);
+}
+.dish{
+font-size:.8rem;color:var(--accent);font-weight:600;
+overflow-wrap:anywhere;
+}
+.dn{display:none;color:var(--muted);font-size:.8rem}
+.grid.week .cell{min-height:150px}
+.grid.week .dn{display:block}
+.bar{margin-top:20px}
+.hint,#sync,#micmsg{font-size:.9rem;color:var(--muted)}
+#sync.err,#micmsg{color:var(--today)}
+.needs-list{list-style:none;padding:0}
+.needs-list li{
+display:flex;align-items:center;gap:10px;
+padding:8px 0;border-top:2px dashed var(--line);
+touch-action:pan-y;
+}
+.chk{
+height:25px;width:25px;flex:none;
+border:3px solid var(--ink);background:var(--bg);
+}
+.chk[aria-pressed="true"]{background:var(--accent)}
+.nt{flex:1;overflow-wrap:anywhere;cursor:pointer}
+li.done .nt{
+text-decoration:line-through;
+text-decoration-color:var(--today);
+text-decoration-thickness:4px;color:var(--muted);
+}
+.alert{border:3px dashed var(--today);padding:10px;margin-top:14px}
+#authPanel{max-width:460px;padding-top:30px}
+#authPanel input{width:100%;display:block;margin:5px 0 14px}
+#authPanel .btn{width:100%;margin-top:8px}
+#accountBar{
+display:flex;align-items:center;justify-content:space-between;
+flex-wrap:wrap;gap:10px;margin-bottom:18px;
+}
+#accountEmail{overflow-wrap:anywhere}
+#sync{
+position:sticky;bottom:0;background:var(--bg);
+border:2px solid var(--line);padding:8px;
+}
+footer{
+border-top:3px dashed var(--line);text-align:center;
+margin-top:30px;padding:15px;color:var(--muted);
+}
+@media(max-width:520px){
+.wk div{font-size:.65rem}
+.cell{min-height:80px}
+.num{font-size:.65rem}
+.dish{font-size:.7rem}
+.cal.wkview .wk{display:none}
+.grid.week{grid-template-columns:1fr}
+.grid.week .cell{
+flex-direction:row;min-height:68px;
+border-inline-start:0;border-top:2px solid var(--line);
+padding:10px;gap:12px;
+}
+.grid.week .dn{width:46px}
+.grid.week .dish{flex:1;font-size:.9rem;text-align:start}
+.title h1{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<main id="authPanel">
+<div class="box">
+<h1>Pixel Lunch</h1>
+<div class="pill">
+<button type="button" class="language" data-lang="ar">عربي</button>
+<button type="button" class="language" data-lang="en">EN</button>
+</div>
+<h2 data-i="loginTitle">تسجيل الدخول</h2>
+<p data-i="loginHint">خاص بالعائلة</p>
+<form id="loginForm">
+<label for="email" data-i="email">البريد الإلكتروني</label>
+<input type="email" id="email" required
+autocomplete="username" dir="ltr">
+<label for="password" data-i="password">كلمة المرور</label>
+<input type="password" id="password" required
+autocomplete="current-password" dir="ltr">
+<button type="submit" class="btn" id="loginBtn"
+data-i="login" disabled>دخول</button>
+</form>
+<button class="btn alt" id="authLogout"
+data-i="logout" hidden></button>
+<p id="authMessage" role="status">جاري الاتصال...</p>
+</div>
+</main>
+
+<main id="appPanel" hidden>
+<div id="accountBar">
+<span id="accountEmail"></span>
+<button class="btn alt" id="logout" data-i="logout"></button>
+</div>
+
+<div class="top">
+<div class="grp">
+<div class="pill" id="themes">
+<button data-theme="light" data-i="light"></button>
+<button data-theme="dark" data-i="dark"></button>
+<button data-theme="green" data-i="green"></button>
+</div>
+<div class="pill">
+<button class="language" data-lang="ar">عربي</button>
+<button class="language" data-lang="en">EN</button>
+</div>
+</div>
+<div class="grp">
+<div class="pill" id="views">
+<button data-view="week" data-i="week"></button>
+<button data-view="month" data-i="month"></button>
+</div>
+<div class="pill">
+<button id="today" data-i="today"></button>
+</div>
+<div class="pill">
+<button id="prev">▶</button>
+<button id="next">◀</button>
+</div>
+</div>
+</div>
+
+<details id="pick" open>
+<summary data-i="pick"></summary>
+<div id="cats"></div>
+<form id="dishForm" class="row">
+<input id="newDish" maxlength="150">
+<button type="button" class="btn alt mic" data-mic="newDish">🎙</button>
+<button class="btn alt" data-i="add" type="submit"></button>
+</form>
+</details>
+
+<div class="title">
+<h1 id="mname"></h1>
+<span id="yname"></span>
+</div>
+<div class="cal" id="cal">
+<div class="wk" id="wk"></div>
+<div class="grid" id="grid"></div>
+</div>
+<p id="msg" class="hint"></p>
+<div class="bar">
+<button class="btn" id="generate"></button>
+<button class="btn alt" id="clear"></button>
+<span id="count"></span>
+</div>
+<p class="hint" data-i="hint"></p>
+
+<section class="box">
+<h2 data-i="needs"></h2>
+<form id="needForm" class="row">
+<input id="needInput" maxlength="300">
+<button type="button" class="btn alt mic" data-mic="needInput">🎙</button>
+<button class="btn alt" data-i="add" type="submit"></button>
+</form>
+<div class="alert" id="allDone" hidden>
+<span data-i="allDone"></span>
+<div class="row">
+<button class="btn" id="yesClear" data-i="yes"></button>
+<button class="btn alt" id="noClear" data-i="no"></button>
+</div>
+</div>
+<ul id="needsList" class="needs-list"></ul>
+<button class="link" id="clearDone" data-i="clearDone"></button>
+</section>
+<p id="sync" role="status"></p>
+<p id="micmsg" hidden data-i="micErr"></p>
+<footer data-i="by"></footer>
+</main>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged,
+signInWithEmailAndPassword,
+signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+doc,
+query,
+orderBy,
+onSnapshot,
+setDoc,
+addDoc,
+updateDoc,
+deleteDoc,
+writeBatch
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey:"AIzaSyDqR-1frMs960QNZXJYW1XI6Z0sybHQn4g",
+authDomain:"pixel-lunch-a6a3e.firebaseapp.com",
+projectId:"pixel-lunch-a6a3e",
+storageBucket:"pixel-lunch-a6a3e.firebasestorage.app",
+messagingSenderId:"569254548253",
+appId:"1:569254548253:web:54024b2035d325845647f4",
+measurementId:"G-0PSN2H8XXJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+const T = {
+loginTitle:["تسجيل الدخول","Sign in"],
+loginHint:["خاص بالعائلة. استخدم حسابك الخاص.","Family only. Use your assigned account."],
+email:["البريد الإلكتروني","Email"],
+password:["كلمة المرور","Password"],
+login:["دخول","Sign in"],
+logout:["تسجيل الخروج","Sign out"],
+light:["فاتح","Light"],
+dark:["داكن","Dark"],
+green:["أخضر","Green"],
+week:["أسبوع","Week"],
+month:["شهر","Month"],
+today:["اليوم","Today"],
+pick:["اختر أكلاتك","Pick your dishes"],
+add:["أضف","Add"],
+all:["اختر الكل / إلغاء","All / None"],
+selected:["المختار: ","Selected: "],
+generateWeek:["اقترح غداء الأسبوع","Plan my week"],
+generateMonth:["اقترح غداء الشهر","Plan my month"],
+clearWeek:["مسح الأسبوع","Clear week"],
+clearMonth:["مسح الشهر","Clear month"],
+hint:["اضغط على أي يوم لتبديل الأكلة.","Tap any day to swap its dish."],
+empty:["ما فيه غداء مخطط له بعد.","No meals planned yet."],
+selectFirst:["اختر أكلة وحدة على الأقل.","Pick at least one dish."],
+needs:["احتياجات البيت","Home needs"],
+needPlaceholder:["اكتب شي يحتاجه البيت…","Type something the house needs…"],
+dishPlaceholder:["أضف أكلة ثانية…","Add another dish…"],
+clearDone:["امسح اللي خلص","Clear done"],
+allDone:["خلصت كل الأغراض! تبي أمسح القائمة؟","All items are done! Clear the list?"],
+yes:["نعم، امسح","Yes, clear"],
+no:["لا، خلها","No, keep"],
+needsEmpty:["القائمة فاضية.","The list is empty."],
+mine:["أكلاتي","My dishes"],
+connecting:["جاري الاتصال…","Connecting…"],
+loading:["جاري تحميل بيانات العائلة…","Loading family data…"],
+ready:["",""],
+synced:["متصل: بيانات العائلة مشتركة ومزامنة.","Connected: family data is shared and synced."],
+pending:["بانتظار تأكيد الحفظ…","Waiting for server confirmation…"],
+offline:["الاتصال غير متاح؛ الحفظ غير مؤكد.","Offline or reconnecting; changes are not confirmed."],
+loginErr:["تعذر الدخول. تحقق من البريد وكلمة المرور.","Sign-in failed. Check your email and password."],
+loadErr:["تعذر تحميل البيانات. تحقق من الصلاحيات والاتصال.","Could not load data. Check permissions and connection."],
+writeErr:["تعذر حفظ التغيير. تحقق من الاتصال والصلاحيات.","Could not save changes. Check permissions and connection."],
+micErr:["المايك ما اشتغل. اسمح له من المتصفح أو اكتب بإيدك.","Microphone unavailable. Allow access or type instead."],
+by:["صنع بواسطة حمزه وكرم بدوي","Made by Hamza & Karam Badawi"]
+};
+
+let lang="ar";
+
+try{
+if(localStorage.getItem("wmLang")==="en")lang="en";
+document.documentElement.dataset.theme=
+localStorage.getItem("wmTheme")||
+(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+}catch(e){}
+
+const t=k=>T[k][lang==="ar"?0:1];
+
+const categories=[
+["رز وأكلات رئيسية|Rice & Mains",[
+"كبسة دجاج|Chicken Kabsa",
+"مندي لحم|Lamb Mandi",
+"برياني|Biryani",
+"مجبوس|Machboos",
+"مقلوبة|Maqluba",
+"منسف|Mansaf",
+"رز بالخضار|Veggie Rice",
+"بخاري|Bukhari Rice",
+"مظبي|Madhbi",
+"كبسة لحم|Meat Kabsa"
+]],
+["دجاج|Chicken",[
+"دجاج مشوي|Grilled Chicken",
+"دجاج مقلي|Fried Chicken",
+"شيش طاووق|Shish Tawook",
+"دجاج بالفرن|Baked Chicken",
+"شاورما دجاج|Chicken Shawarma",
+"دجاج بالكريمة|Creamy Chicken",
+"جريش بالدجاج|Jareesh & Chicken"
+]],
+["لحم|Meat",[
+"كباب|Kebab",
+"ستيك|Steak",
+"كفتة بالصينية|Kofta Tray",
+"ملوخية باللحم|Molokhia & Meat",
+"فتة لحم|Meat Fatteh",
+"برغر|Burger",
+"شاورما لحم|Meat Shawarma",
+"لحم بالبصل|Onion Beef"
+]],
+["سمك وبحري|Fish & Seafood",[
+"سمك مشوي|Grilled Fish",
+"سمك مقلي|Fried Fish",
+"صيادية|Sayadieh",
+"ربيان مقلي|Fried Shrimp",
+"سمك بالفرن|Baked Fish",
+"سوشي|Sushi",
+"صينية سمك|Fish Tray"
+]],
+["مكرونة وعجين|Pasta & Dough",[
+"مكرونة بالصلصة|Pasta Marinara",
+"مكرونة بشاميل|Béchamel Pasta",
+"لازانيا|Lasagna",
+"ألفريدو|Alfredo",
+"بيتزا|Pizza",
+"مكرونة بالدجاج|Chicken Pasta",
+"سباغيتي|Spaghetti"
+]],
+["شوربات وأطباق خفيفة|Soups & Light",[
+"شوربة عدس|Lentil Soup",
+"شوربة خضار|Veggie Soup",
+"شوربة دجاج|Chicken Soup",
+"هريس|Harees",
+"سلطة سيزر|Caesar Salad",
+"ساندويتش دجاج|Chicken Sandwich",
+"أومليت|Omelette"
+]],
+["نباتي وخضار|Veggie",[
+"كوسا محشي|Stuffed Zucchini",
+"باذنجان بالفرن|Baked Eggplant",
+"فاصوليا بالزيت|Green Beans",
+"بامية|Okra Stew",
+"عدس بالرز|Lentils & Rice",
+"مجدرة|Mujaddara",
+"سبانخ بالطحينة|Spinach Tahini",
+"خضار سوتيه|Sautéed Veg",
+"ورق عنب|Stuffed Grape Leaves"
+]]
+];
+
+const translations=Object.create(null);
+const builtIn=[];
+
+categories.forEach(c=>{
+c[1]=c[1].map(s=>{
+const [ar,en]=s.split("|");
+translations[ar]=en;
+builtIn.push(ar);
+return ar;
+});
+});
+
+const dishName=name=>
+lang==="en"?(translations[name]||name):name;
+
+let picked=Object.create(null);
+let custom=[];
+let plans=Object.create(null);
+let needs=[];
+let subscriptions=[];
+let statuses=new Map();
+let initial=new Set();
+let session=0;
+let ready=false;
+let writeFailed=false;
+let dismissed=false;
+let authStatus="connecting";
+
+function button(text,cls,action){
+const b=document.createElement("button");
+b.type="button";
+b.textContent=text;
+b.className=cls;
+b.onclick=action;
+return b;
+}
+
+function setAuthStatus(key){
+authStatus=key;
+$("authMessage").textContent=t(key);
+}
+
+function renderLanguage(){
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.title=lang==="ar"?"غداء الشهر":"Pixel Lunch";
+document.querySelectorAll("[data-i]").forEach(e=>{
+e.textContent=t(e.dataset.i);
+});
+document.querySelectorAll(".language").forEach(b=>{
+b.setAttribute("aria-pressed",String(b.dataset.lang===lang));
+});
+$("newDish").placeholder=t("dishPlaceholder");
+$("needInput").placeholder=t("needPlaceholder");
+$("prev").textContent=lang==="ar"?"▶":"◀";
+$("next").textContent=lang==="ar"?"◀":"▶";
+$("authMessage").textContent=t(authStatus);
+renderTheme();
+renderPicker();
+renderNeeds();
+draw();
+syncUI();
+}
+
+document.querySelectorAll(".language").forEach(b=>{
+b.onclick=()=>{
+lang=b.dataset.lang;
+try{localStorage.setItem("wmLang",lang)}catch(e){}
+renderLanguage();
+};
+});
+
+function renderTheme(){
+document.querySelectorAll("#themes button").forEach(b=>{
+b.setAttribute("aria-pressed",
+String(b.dataset.theme===document.documentElement.dataset.theme));
+});
+}
+
+document.querySelectorAll("#themes button").forEach(b=>{
+b.onclick=()=>{
+document.documentElement.dataset.theme=b.dataset.theme;
+try{localStorage.setItem("wmTheme",b.dataset.theme)}catch(e){}
+renderTheme();
+};
+});
+
+function syncUI(){
+let key;
+if(writeFailed)key="writeErr";
+else if(!ready)key="connecting";
+else if(!navigator.onLine||
+[...statuses.values()].some(s=>s.fromCache))key="offline";
+else if([...statuses.values()].some(s=>s.hasPendingWrites))key="pending";
+else key="synced";
+$("sync").textContent=t(key);
+$("sync").className=writeFailed?"err":"";
+}
+
+function track(promise){
+const token=session;
+writeFailed=false;
+syncUI();
+promise.catch(error=>{
+console.error(error);
+if(token===session){
+writeFailed=true;
+syncUI();
+}
+});
+return promise;
+}
+
+window.addEventListener("online",syncUI);
+window.addEventListener("offline",syncUI);
+
+function dishId(name){
+return Array.from(
+new TextEncoder().encode(name),
+b=>b.toString(16).padStart(2,"0")
+).join("");
+}
+
+function selectionRef(name){
+return doc(db,"settings","dish-"+dishId(name));
+}
+
+function isPicked(name){
+return picked[name]===true;
+}
+
+function saveSelections(names,value){
+if(!ready)return;
+const batch=writeBatch(db);
+names.forEach(name=>{
+picked[name]=value;
+batch.set(selectionRef(name),{name,selected:value});
+});
+track(batch.commit());
+renderPicker();
+}
+
+function pool(){
+return [...new Set([
+...builtIn,
+...custom.map(d=>d.name)
+])].filter(isPicked);
+}
+
+function renderPicker(){
+const target=$("cats");
+target.replaceChildren();
+const groups=categories.map(c=>({
+title:c[0].split("|")[lang==="ar"?0:1],
+items:c[1]
+}));
+if(custom.length){
+groups.push({
+title:t("mine"),
+items:custom.map(d=>d.name),
+custom:true
+});
+}
+groups.forEach(group=>{
+const section=document.createElement("div");
+section.className="cat";
+const head=document.createElement("div");
+head.className="cat-head";
+const title=document.createElement("b");
+title.textContent=group.title;
+head.append(
+title,
+button(t("all"),"link",()=>{
+saveSelections(group.items,!group.items.every(isPicked));
+})
+);
+section.append(head);
+const chips=document.createElement("div");
+chips.className="chips";
+group.items.forEach(name=>{
+const b=button(dishName(name),"chip",()=>{
+saveSelections([name],!isPicked(name));
+});
+b.setAttribute("aria-pressed",String(isPicked(name)));
+if(group.custom){
+const wrapper=document.createElement("span");
+wrapper.className="cw";
+wrapper.append(b,button("×","x",()=>{
+if(!ready)return;
+const batch=writeBatch(db);
+custom.filter(d=>d.name===name).forEach(d=>{
+batch.delete(doc(db,"dishes",d.id));
+});
+batch.delete(selectionRef(name));
+track(batch.commit());
+}));
+chips.append(wrapper);
+}else chips.append(b);
+});
+section.append(chips);
+target.append(section);
+});
+$("count").textContent=t("selected")+pool().length;
+}
+
+$("dishForm").onsubmit=e=>{
+e.preventDefault();
+if(!ready)return;
+const name=$("newDish").value.trim();
+if(!name||name.length>150)return;
+const batch=writeBatch(db);
+if(!builtIn.includes(name)&&!custom.some(d=>d.name===name)){
+batch.set(doc(db,"dishes",dishId(name)),{
+name,
+ts:Date.now()
+});
+}
+batch.set(selectionRef(name),{name,selected:true});
+track(batch.commit());
+$("newDish").value="";
+};
+
+let view="week";
+let current=new Date();
+let weekStart=startOfWeek(current);
+
+function startOfWeek(date){
+const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+d.setDate(d.getDate()-d.getDay());
+return d;
+}
+
+function dateKey(d){
+return `${d.getFullYear()}-${d.getMonth()}`;
+}
+
+function getDish(d){
+return plans[dateKey(d)]?.[d.getDate()]||null;
+}
+
+function visibleDates(){
+const out=[];
+if(view==="week"){
+for(let i=0;i<7;i++){
+const d=new Date(weekStart);
+d.setDate(d.getDate()+i);
+out.push(d);
+}
+}else{
+const days=new Date(
+current.getFullYear(),
+current.getMonth()+1,0
+).getDate();
+for(let i=1;i<=days;i++){
+out.push(new Date(current.getFullYear(),current.getMonth(),i));
+}
+}
+return out;
+}
+
+function saveMeals(changes){
+if(!ready)return;
+const patch=Object.create(null);
+changes.forEach(([date,value])=>{
+const key=dateKey(date);
+if(!patch[key])patch[key]={};
+patch[key][date.getDate()]=value;
+if(!plans[key])plans[key]={};
+plans[key][date.getDate()]=value;
+});
+const batch=writeBatch(db);
+Object.keys(patch).forEach(key=>{
+batch.set(doc(db,"plans",key),{
+days:patch[key]
+},{merge:true});
+});
+track(batch.commit());
+draw();
+}
+
+function chooseDish(avoid,used){
+let choices=pool();
+const alternatives=choices.filter(x=>x!==avoid);
+if(alternatives.length)choices=alternatives;
+if(!choices.length)return null;
+const minimum=Math.min(...choices.map(x=>used[x]||0));
+choices=choices.filter(x=>(used[x]||0)===minimum);
+const result=choices[Math.floor(Math.random()*choices.length)];
+used[result]=(used[result]||0)+1;
+return result;
+}
+
+$("generate").onclick=()=>{
+if(!ready)return;
+if(!pool().length){
+$("msg").textContent=t("selectFirst");
+$("pick").open=true;
+return;
+}
+let last=null;
+const used=Object.create(null);
+const changes=visibleDates().map(date=>{
+last=chooseDish(last,used);
+return [date,last];
+});
+saveMeals(changes);
+$("pick").open=false;
+};
+
+$("clear").onclick=()=>{
+saveMeals(visibleDates().map(d=>[d,null]));
+};
+
+function draw(){
+const dates=visibleDates();
+const locale=lang==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-US";
+const weekly=view==="week";
+const weekdays=lang==="ar"
+?["أحد","إثن","ثلا","أرب","خمس","جمع","سبت"]
+:["SUN","MON","TUE","WED","THU","FRI","SAT"];
+
+if(weekly){
+const opt={month:"short",day:"numeric"};
+$("mname").textContent=
+dates[0].toLocaleDateString(locale,opt)+" – "+
+dates[6].toLocaleDateString(locale,opt);
+$("yname").textContent=dates[6].getFullYear();
+}else{
+$("mname").textContent=current.toLocaleDateString(locale,{
+month:"long"
+});
+$("yname").textContent=current.getFullYear();
+}
+
+$("wk").replaceChildren();
+weekdays.forEach(name=>{
+const d=document.createElement("div");
+d.textContent=name;
+$("wk").append(d);
+});
+
+$("grid").replaceChildren();
+$("grid").className="grid"+(weekly?" week":"");
+$("cal").className="cal"+(weekly?" wkview":"");
+
+if(!weekly){
+for(let i=0;i<dates[0].getDay();i++){
+const empty=document.createElement("div");
+empty.className="cell empty";
+$("grid").append(empty);
+}
+}
+
+dates.forEach(date=>{
+const cell=document.createElement("button");
+cell.type="button";
+cell.className="cell";
+if(date.toDateString()===new Date().toDateString()){
+cell.classList.add("today");
+}
+const day=document.createElement("span");
+day.className="dn";
+day.textContent=weekdays[date.getDay()];
+const num=document.createElement("span");
+num.className="num";
+num.textContent=date.getDate();
+const name=document.createElement("span");
+name.className="dish";
+const meal=getDish(date);
+name.textContent=meal?dishName(meal):"";
+cell.append(day,num,name);
+
+cell.onclick=()=>{
+if(!ready||!pool().length)return;
+const used=Object.create(null);
+dates.forEach(d=>{
+const v=getDish(d);
+if(v)used[v]=(used[v]||0)+1;
+});
+const old=getDish(date);
+if(old)used[old]=(used[old]||1)-1;
+saveMeals([[date,chooseDish(old,used)]]);
+};
+$("grid").append(cell);
+});
+
+$("msg").textContent=dates.some(getDish)?"":t("empty");
+$("generate").textContent=t(
+weekly?"generateWeek":"generateMonth");
+$("clear").textContent=t(
+weekly?"clearWeek":"clearMonth");
+document.querySelectorAll("#views button").forEach(b=>{
+b.setAttribute("aria-pressed",String(b.dataset.view===view));
+});
+}
+
+function navigate(direction){
+if(view==="week"){
+weekStart.setDate(weekStart.getDate()+7*direction);
+}else{
+current=new Date(
+current.getFullYear(),
+current.getMonth()+direction,
+1
+);
+}
+draw();
+}
+
+$("prev").onclick=()=>navigate(-1);
+$("next").onclick=()=>navigate(1);
+$("today").onclick=()=>{
+current=new Date();
+weekStart=startOfWeek(current);
+draw();
+};
+
+document.querySelectorAll("#views button").forEach(b=>{
+b.onclick=()=>{
+const nextView=b.dataset.view;
+if(nextView===view)return;
+if(nextView==="month"){
+current=new Date(weekStart);
+current.setDate(current.getDate()+3);
+}else{
+const now=new Date();
+const sameMonth=
+now.getFullYear()===current.getFullYear()&&
+now.getMonth()===current.getMonth();
+weekStart=startOfWeek(sameMonth?now:
+new Date(current.getFullYear(),current.getMonth(),1));
+}
+view=nextView;
+draw();
+};
+});
+
+function renderNeeds(){
+const list=$("needsList");
+list.replaceChildren();
+const allDone=needs.length>0&&needs.every(n=>n.done);
+if(!allDone)dismissed=false;
+$("allDone").hidden=!allDone||dismissed;
+if(!needs.length){
+const li=document.createElement("li");
+li.textContent=t("needsEmpty");
+list.append(li);
+return;
+}
+needs.forEach(n=>{
+const li=document.createElement("li");
+li.className=n.done?"done":"";
+const toggle=()=>{
+if(ready)track(updateDoc(
+doc(db,"needs",n.id),{done:!n.done}
+));
+};
+const check=button(n.done?"✓":"","chk",toggle);
+check.setAttribute("aria-pressed",String(n.done));
+const text=document.createElement("span");
+text.className="nt";
+text.textContent=n.text;
+text.onclick=toggle;
+let start=null;
+let swiped=false;
+
+li.addEventListener("pointerdown",e=>{
+start=e.clientX;
+swiped=false;
+});
+li.addEventListener("pointerup",e=>{
+if(start!==null&&Math.abs(e.clientX-start)>50){
+swiped=true;
+toggle();
+}
+start=null;
+});
+li.addEventListener("pointercancel",()=>start=null);
+li.addEventListener("click",e=>{
+if(swiped){
+e.stopImmediatePropagation();
+e.preventDefault();
+swiped=false;
+}
+},true);
+
+const remove=button("×","x",()=>{
+if(ready)track(deleteDoc(doc(db,"needs",n.id)));
+});
+li.append(check,text,remove);
+list.append(li);
+});
+}
+
+$("needForm").onsubmit=e=>{
+e.preventDefault();
+if(!ready)return;
+const text=$("needInput").value.trim();
+if(!text||text.length>300)return;
+track(addDoc(collection(db,"needs"),{
+text,
+done:false,
+ts:Date.now()
+}));
+$("needInput").value="";
+};
+
+async function removeNeeds(items){
+if(!ready)return;
+for(let i=0;i<items.length;i+=450){
+const batch=writeBatch(db);
+items.slice(i,i+450).forEach(n=>{
+batch.delete(doc(db,"needs",n.id));
+});
+try{await track(batch.commit())}
+catch(e){return}
+}
+}
+
+$("clearDone").onclick=()=>removeNeeds(needs.filter(n=>n.done));
+$("yesClear").onclick=()=>removeNeeds(needs.filter(n=>n.done));
+$("noClear").onclick=()=>{
+dismissed=true;
+renderNeeds();
+};
+
+let recognition=null;
+const Speech=window.SpeechRecognition||
+window.webkitSpeechRecognition;
+
+document.querySelectorAll(".mic").forEach(b=>{
+b.hidden=!Speech;
+b.onclick=()=>{
+if(recognition){
+try{recognition.stop()}catch(e){}
+return;
+}
+const input=$(b.dataset.mic);
+const previous=input.value;
+$("micmsg").hidden=true;
+recognition=new Speech();
+recognition.lang=lang==="ar"?"ar-SA":"en-US";
+recognition.interimResults=true;
+recognition.continuous=false;
+b.style.background="var(--today)";
+recognition.onresult=e=>{
+let transcript="";
+for(let i=0;i<e.results.length;i++){
+transcript+=e.results[i][0].transcript;
+}
+input.value=(previous+" "+transcript)
+.trim().slice(0,input.maxLength);
+};
+recognition.onend=()=>{
+recognition=null;
+b.style.background="";
+};
+recognition.onerror=()=>{
+$("micmsg").hidden=false;
+};
+try{recognition.start()}
+catch(e){
+recognition=null;
+b.style.background="";
+$("micmsg").hidden=false;
+}
+};
+});
+
+function stopListeners(){
+subscriptions.forEach(unsubscribe=>unsubscribe());
+subscriptions=[];
+statuses.clear();
+initial.clear();
+ready=false;
+writeFailed=false;
+}
+
+function resetData(){
+picked=Object.create(null);
+plans=Object.create(null);
+custom=[];
+needs=[];
+dismissed=false;
+$("newDish").value="";
+$("needInput").value="";
+$("accountEmail").textContent="";
+renderPicker();
+renderNeeds();
+draw();
+}
+
+$("loginForm").onsubmit=async e=>{
+e.preventDefault();
+$("loginBtn").disabled=true;
+setAuthStatus("connecting");
+try{
+await signInWithEmailAndPassword(
+auth,
+$("email").value.trim(),
+$("password").value
+);
+$("password").value="";
+}catch(error){
+console.error(error.code);
+setAuthStatus("loginErr");
+$("loginBtn").disabled=false;
+}
+};
+
+async function logout(){
+try{
+await signOut(auth);
+}catch(error){
+console.error(error);
+setAuthStatus("loginErr");
+}
+}
+$("logout").onclick=logout;
+$("authLogout").onclick=logout;
+
+onAuthStateChanged(auth,user=>{
+const token=++session;
+stopListeners();
+resetData();
+$("appPanel").hidden=true;
+$("authPanel").hidden=false;
+$("loginForm").hidden=!!user;
+$("authLogout").hidden=!user;
+$("loginBtn").disabled=!!user;
+
+if(!user){
+setAuthStatus("ready");
+return;
+}
+
+$("accountEmail").textContent=user.email||"";
+setAuthStatus("loading");
+
+function listen(name,reference,apply){
+const unsubscribe=onSnapshot(
+reference,
+{includeMetadataChanges:true},
+snapshot=>{
+if(token!==session)return;
+apply(snapshot);
+statuses.set(name,snapshot.metadata);
+if(!snapshot.metadata.fromCache){
+initial.add(name);
+}
+if(initial.size===4&&!ready){
+ready=true;
+$("authPanel").hidden=true;
+$("appPanel").hidden=false;
+}
+syncUI();
+},
+error=>{
+if(token!==session)return;
+console.error(error);
+++session;
+stopListeners();
+resetData();
+$("appPanel").hidden=true;
+$("authPanel").hidden=false;
+setAuthStatus("loadErr");
+}
+);
+subscriptions.push(unsubscribe);
+}
+
+listen("plans",collection(db,"plans"),snapshot=>{
+plans=Object.create(null);
+snapshot.docs.forEach(d=>{
+plans[d.id]=d.data().days||{};
+});
+draw();
+});
+
+listen("dishes",query(
+collection(db,"dishes"),orderBy("ts")
+),snapshot=>{
+custom=snapshot.docs.map(d=>({
+id:d.id,
+name:d.data().name
+})).filter(d=>typeof d.name==="string");
+renderPicker();
+});
+
+listen("needs",query(
+collection(db,"needs"),orderBy("ts")
+),snapshot=>{
+needs=snapshot.docs.map(d=>({
+id:d.id,
+text:d.data().text||"",
+done:!!d.data().done
+}));
+renderNeeds();
+});
+
+listen("settings",collection(db,"settings"),snapshot=>{
+picked=Object.create(null);
+snapshot.docs.forEach(d=>{
+const data=d.data();
+if(typeof data.name==="string"){
+picked[data.name]=data.selected===true;
+}
+});
+renderPicker();
+});
+
+},error=>{
+console.error(error);
+setAuthStatus("loginErr");
+});
+
+renderLanguage();
+
+</script>
+</body>
+</html>
+</pre>
+        </body>
+    </html>
